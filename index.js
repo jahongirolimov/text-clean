@@ -64,19 +64,24 @@ function hammasiniTozalash(text) {
   const t = text
     .normalize("NFC")
     .replace(/['\u02BB\u02BC\u2019\u2018`]/g, "")
-    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ");
+    // so'kinishdagi * (harf yonidagi) saqlanib qoladi
+    .replace(/(?<=\p{L})\*|\*(?=\p{L})/gu, "\uE000")
+    .replace(/[^\p{L}\p{M}\p{N}\s\uE000]/gu, " ")
+    .replace(/\uE000/g, "*");
   return tozaBoshliqlar(t);
 }
 
 function belgilarniOchirish(text, idlar) {
-  let t = text.normalize("NFC");
+  let t = text
+    .normalize("NFC")
+    .replace(/(?<=\p{L})\*|\*(?=\p{L})/gu, "\uE000");
   GURUHLAR.filter(function (g) {
     return idlar.includes(g.id);
   }).forEach(function (g) {
     const sinf = g.belgilar.replace(/[\\\]\[^-]/g, "\\$&");
     t = t.replace(new RegExp("[" + sinf + "]", "gu"), g.almashtirish ?? " ");
   });
-  return tozaBoshliqlar(t);
+  return tozaBoshliqlar(t.replace(/\uE000/g, "*"));
 }
 
 function qoldaYozgandek(el, yangiMatn) {
@@ -132,6 +137,56 @@ function abzasBoshiniKattaQilish(el) {
     el.dispatchEvent(new Event("input", { bubbles: true }));
   }
   el.setSelectionRange(bosh, oxir);
+}
+
+// Bo'sh (yoki faqat probeldan iborat) qatorlarni olib tashlaydi
+function boshQatorlarniOchirish(text) {
+  return text
+    .split("\n")
+    .filter(function (q) {
+      return q.trim() !== "";
+    })
+    .join("\n");
+}
+
+// Ruscha so'kinish so'zlarining o'zaklari (kichik harfda)
+const SOKINISH_ANDOZALARI = [
+  /х[уy][йёяю]|ху[ие](?!р|д|л|т)/,
+  /пизд/,
+  /бля/,
+  /^(за|на|вы|у|по|от|отъ|разъ|съ|въ|подъ|при|пере|до|долбо|объ)?[её]б[аулныиоёе]/,
+  /[её]бл[ао]/,
+  /муд(?!р)[аио]/,
+  /залуп/,
+  /манд(?!ар|ат)/,
+  /^сук[аиуе](м|ми|х)?$/,
+  /^сукой$/,
+  /долбо[её]б/,
+  /^сукин/,
+  /гандон/,
+  /шлюх/,
+  /пид[оа]?р/,
+  /педик/,
+  /дроч/,
+  /^жоп/,
+  /говн/,
+];
+
+const RUS_UNLI = /[аеёиоуыэюя]/i;
+
+function sokinishmi(soz) {
+  const k = soz.toLowerCase();
+  return SOKINISH_ANDOZALARI.some(function (r) {
+    return r.test(k);
+  });
+}
+
+// Har bir so'kinish so'zidagi birinchi unlini * bilan almashtiradi
+function sokinishlarniYashirish(text) {
+  return text.replace(/[Ѐ-ӿ]+/g, function (soz) {
+    if (!sokinishmi(soz)) return soz;
+    return soz.replace(RUS_UNLI, "*");
+  });
 }
 
 function saqlanganlar() {
@@ -203,12 +258,39 @@ document.getElementById("hechbiri").addEventListener("click", function () {
   hammasiniBelgilash(false);
 });
 
-document.getElementById("nusxa").addEventListener("click", function () {
-  navigator.clipboard.writeText(matn.value);
+const nusxaTugma = document.getElementById("nusxa");
+nusxaTugma.addEventListener("click", function () {
+  navigator.clipboard.writeText(matn.value).then(function () {
+    nusxaTugma.textContent = "Nusxa olindi ✓";
+    nusxaTugma.classList.add("tayyor");
+    setTimeout(function () {
+      nusxaTugma.textContent = "Nusxa olish";
+      nusxaTugma.classList.remove("tayyor");
+    }, 1500);
+  });
 });
 
 document.getElementById("ochirish").addEventListener("click", function () {
   matn.value = "";
+  hisobniYangilash();
+  matn.focus();
 });
 
+const hisob = document.getElementById("hisob");
+function hisobniYangilash() {
+  const t = matn.value;
+  const sozlar = t.trim() === "" ? 0 : t.trim().split(/\s+/).length;
+  hisob.textContent = sozlar + " so'z · " + t.length + " belgi";
+}
+matn.addEventListener("input", hisobniYangilash);
+
 chizish();
+hisobniYangilash();
+
+document.getElementById("boshQator").addEventListener("click", function () {
+  qoldaYozgandek(matn, boshQatorlarniOchirish(matn.value));
+});
+
+document.getElementById("sokinish").addEventListener("click", function () {
+  qoldaYozgandek(matn, sokinishlarniYashirish(matn.value));
+});

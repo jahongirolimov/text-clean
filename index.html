@@ -1,37 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="./favicon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TEXT CLEaner</title>
-    <link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Matn tozalagich — tinish belgilarini onlayn olib tashlash | Text Clean</title>
+  <meta name="description" content="Bepul onlayn matn tozalagich: tinish belgilari, bo'sh qatorlar va so'kinish so'zlarini bir bosishda olib tashlang. Abzas boshini avtomatik katta harf qiladi. O'zbek lotin alifbosiga mos.">
+  <meta name="keywords" content="matn tozalash, tinish belgilarini olib tashlash, bo'sh qatorlarni o'chirish, text cleaner, onlayn matn tozalagich, o'zbekcha">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jahongirolimov.github.io/text-clean/">
+  <meta name="theme-color" content="#7c3aed">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:site_name" content="Text Clean">
+  <meta property="og:title" content="Matn tozalagich — tinish belgilarini onlayn olib tashlash">
+  <meta property="og:description" content="Tinish belgilari, bo'sh qatorlar va so'kinishlarni bir bosishda tozalang. Bepul, ro'yxatdan o'tmasdan.">
+  <meta property="og:url" content="https://jahongirolimov.github.io/text-clean/">
+  <meta property="og:image" content="https://jahongirolimov.github.io/text-clean/favicon.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./favicon.png">
+  <link rel="stylesheet" href="./style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Text Clean — matn tozalagich",
+    "url": "https://jahongirolimov.github.io/text-clean/",
+    "description": "Tinish belgilari, bo'sh qatorlar va so'kinish so'zlarini olib tashlaydigan bepul onlayn vosita.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "uz",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UZS" }
+  }
+  </script>
 </head>
 <body>
 
-<section>
-    <h2>Tinish belgilarni olib tashlash</h2>
+<main class="karta">
+  <header>
+    <h1>Matn tozalagich</h1>
+    <p class="tavsif">Tinish belgilari, bo'sh qatorlar va so'kinishlarni bir bosishda olib tashlang.</p>
+  </header>
 
-  <textarea id="matn" rows="8" placeholder="Matnni shu yerga yozing..."></textarea>
+  <label for="matn" class="yashirin">Tozalanadigan matn</label>
+  <textarea id="matn" rows="12" placeholder="Matnni shu yerga yozing yoki joylang..."></textarea>
 
-  <div class="tugmalar">
-    <button id="tozalash">Tozalash</button>
-    <button id="tanlangan">Tanlanganlarni o'chirish</button>
-    <button id="nusxa">Nusxa olish</button>
-    <button id="ochirish">Matnni o'chirish</button>
+  <div class="matn-osti">
+    <span id="hisob">0 so'z · 0 belgi</span>
+    <div class="kichik-tugmalar">
+      <button type="button" id="nusxa" class="tugma-kichik">Nusxa olish</button>
+      <button type="button" id="ochirish" class="tugma-kichik xavfli">Tozalab tashlash</button>
+    </div>
+  </div>
+
+  <button type="button" id="tozalash" class="asosiy-tugma">Tozalash</button>
+
+  <div class="amallar">
+    <button type="button" id="tanlangan" class="amal">Tanlangan belgilarni o'chirish</button>
+    <button type="button" id="boshQator" class="amal">Bo'sh qatorlarni o'chirish</button>
+    <button type="button" id="sokinish" class="amal">So'kinishlarni yashirish</button>
   </div>
 
   <fieldset id="belgilar">
     <legend>O'chiriladigan belgilar</legend>
     <div id="belgilarRoyxati"></div>
     <div class="belgi-tugmalar">
-      <button type="button" id="hammasi">Hammasini belgilash</button>
-      <button type="button" id="hechbiri">Belgilarni olib tashlash</button>
+      <button type="button" id="hammasi" class="havola">Hammasini belgilash</button>
+      <button type="button" id="hechbiri" class="havola">Hech birini belgilamaslik</button>
     </div>
   </fieldset>
+</main>
+
+<section class="karta malumot">
+  <h2>Qanday ishlaydi?</h2>
+  <ul>
+    <li><strong>Tozalash</strong> — barcha tinish belgilarini olib tashlaydi va har bir abzasni katta harf bilan boshlaydi.</li>
+    <li><strong>Tanlangan belgilarni o'chirish</strong> — faqat siz belgilagan belgilarni o'chiradi. Tanlovingiz brauzerda saqlanib qoladi.</li>
+    <li><strong>Bo'sh qatorlarni o'chirish</strong> — matndagi ortiqcha bo'sh qatorlarni olib tashlaydi.</li>
+    <li><strong>So'kinishlarni yashirish</strong> — ruscha so'kinish so'zlaridagi birinchi unlini * bilan almashtiradi.</li>
+  </ul>
+  <p>Matningiz hech qayerga yuborilmaydi — hammasi brauzeringizning o'zida bajariladi.</p>
 </section>
 
-    <script src="./index.js"></script>
+<script src="./index.js"></script>
 </body>
-
 </html>

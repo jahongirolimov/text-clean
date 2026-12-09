@@ -1,151 +1,280 @@
-body {
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 0 16px;
-
-}
 :root {
   --fon-1: #5745a6;
   --fon-2: #b66d96;
   --fon-3: #916a37;
   --asosiy: #7c3aed;
+  --asosiy-toq: #6d28d9;
+  --asosiy-och: #ede9fe;
   --sarlavha: #5b21b6;
   --matn-rangi: #1f2937;
+  --kulrang: #6b7280;
+  --chegara: #d1d5db;
+  --xavf: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: linear-gradient(135deg, var(--fon-1) 0%, var(--fon-2) 50%, var(--fon-3) 100%) fixed;
 }
 
 body {
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 0 16px;
-  
-  min-height: 100vh;
-  box-sizing: border-box;
-  padding: 40px 16px;
+  margin: 0;
+  padding: 32px 16px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--matn-rangi);
-  background: linear-gradient(135deg, var(--fon-1) 0%, var(--fon-2) 50%, var(--fon-3) 100%);
-  background-attachment: fixed;
 }
 
-section {
-  max-width: 680px;
-  margin: 0 auto;
+.karta {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto 20px;
   padding: 28px;
   background: #ffffff;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-h2 {
-  margin-top: 0;
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
   color: var(--sarlavha);
 }
 
+.tavsif {
+  margin: 0 0 20px;
+  color: var(--kulrang);
+}
+
+.yashirin {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
 textarea {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  padding: 14px;
   font-family: inherit;
   font-size: 16px;
   line-height: 1.5;
+  border: 2px solid var(--chegara);
+  border-radius: 12px;
+  resize: vertical;
 }
 
 textarea:focus {
   outline: none;
   border-color: var(--asosiy);
-  box-shadow: 0 0 0 4px #ddd6fe;
-}
-textarea {
-  width: 100%;
-  height: 500px;
-  padding: 12px;
-  font-size: 16px;
-  border: 2px solid #ccc;
-  border-radius: 8px;
-  box-sizing: border-box;
-  resize: vertical;
+  box-shadow: 0 0 0 4px var(--asosiy-och);
 }
 
-.tugmalar {
+/* Matn ostidagi qator: hisob + kichik tugmalar */
+.matn-osti {
   display: flex;
-  justify-content: space-around;
-  gap: 10px;
-  margin-top: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 20px;
+  flex-wrap: wrap;
+}
+
+#hisob {
+  font-size: 14px;
+  color: var(--kulrang);
+}
+
+.kichik-tugmalar {
+  display: flex;
+  gap: 8px;
 }
 
 button {
-  padding: 10px 20px;
-  font-size: 16px;
-  border: none;
-  border-radius: 8px;
+  font-family: inherit;
   cursor: pointer;
-  color: white;
-  transition: background-color 0.2s;
-}
-#hammasi{
-background:lightsalmon;
-}
-#hechbiri{
-background: lightsalmon;
-}
-#tozalash {
-  background-color: #2563eb;
+  border-radius: 10px;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.05s;
 }
 
-#tozalash:hover {
-  background-color: #1d4ed8;
+button:active {
+  transform: scale(0.98);
 }
 
-#nusxa {
-  background-color: #16a34a;
+button:focus-visible {
+  outline: 3px solid #c4b5fd;
+  outline-offset: 2px;
 }
 
-#nusxa:hover {
-  background-color: #15803d;
+.tugma-kichik {
+  padding: 6px 12px;
+  font-size: 14px;
+  background: #f3f4f6;
+  color: var(--matn-rangi);
+  border: 1px solid var(--chegara);
 }
 
-#ochirish {
-  background-color: #dc2626;
+.tugma-kichik:hover {
+  background: #e5e7eb;
 }
 
-#ochirish:hover {
-  background-color: #b91c1c;
-}
-#tanlangan{
-  background: rgb(46, 46, 15);
- 
+.tugma-kichik.xavfli {
+  color: var(--xavf);
 }
 
-#tanlangan:hover{
-  background: rgb(68, 68, 19);
+.tugma-kichik.xavfli:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
 }
+
+.tugma-kichik.tayyor {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+/* Asosiy tugma — eng ko'p ishlatiladigani */
+.asosiy-tugma {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--asosiy);
+  border: none;
+}
+
+.asosiy-tugma:hover {
+  background: var(--asosiy-toq);
+}
+
+/* Qo'shimcha amallar */
+.amallar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.amal {
+  padding: 10px 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--sarlavha);
+  background: #ffffff;
+  border: 2px solid var(--asosiy-och);
+}
+
+.amal:hover {
+  background: var(--asosiy-och);
+  border-color: #c4b5fd;
+}
+
+/* Belgilar tanlash bloki */
+fieldset {
+  margin: 24px 0 0;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+legend {
+  padding: 0 6px;
+  font-weight: 600;
+  color: var(--sarlavha);
+}
+
+#belgilarRoyxati {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .chip {
-  background-color: #ffffff;
-  color: #374151;
-  border: 2px solid #d1d5db;
   padding: 6px 12px;
   font-size: 15px;
+  color: #374151;
+  background: #ffffff;
+  border: 2px solid var(--chegara);
   border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .chip:hover {
-  border-color: #7c3aed;
+  border-color: var(--asosiy);
 }
 
 .chip[aria-pressed="true"] {
-  background-color: #7c3aed;
-  border-color: #7c3aed;
   color: #ffffff;
-}
-
-.chip[aria-pressed="true"]::before {
-  content: "";
+  background: var(--asosiy);
+  border-color: var(--asosiy);
 }
 
 .chip[aria-pressed="true"]:hover {
-  background-color: #6d28d9;
+  background: var(--asosiy-toq);
 }
 
-.chip:focus-visible {
-  outline: 3px solid #c4b5fd;
-  outline-offset: 2px;
+.belgi-tugmalar {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.havola {
+  padding: 0;
+  font-size: 14px;
+  color: var(--asosiy);
+  background: none;
+  border: none;
+  text-decoration: underline;
+}
+
+.havola:hover {
+  color: var(--asosiy-toq);
+}
+
+/* Ma'lumot bloki */
+.malumot h2 {
+  margin-top: 0;
+  font-size: 20px;
+  color: var(--sarlavha);
+}
+
+.malumot ul {
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.malumot p {
+  margin-bottom: 0;
+  color: var(--kulrang);
+}
+
+/* Telefon uchun */
+@media (max-width: 560px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .karta {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  textarea {
+    min-height: 240px;
+  }
+
+  .amallar {
+    grid-template-columns: 1fr;
+  }
 }
